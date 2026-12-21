@@ -43,6 +43,8 @@
     - { "old": "jitsi_web_environment_variables_extension", "new": "jitsi_web_environment_variables_additional_variables" }
     - { "old": "jitsi_jvb_environment_variables_extension", "new": "jitsi_jvb_environment_variables_additional_variables" }
     - { "old": "jitsi_web_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "jitsi_web_http_header_xss_protection", "new": "<removed> (deprecated; use jitsi_web_http_header_content_security_policy instead)" }
+    - { "old": "jitsi_web_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
     - { "old": "jitsi_prosody_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
     - { "old": "jitsi_jicofo_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
     - { "old": "jitsi_jvb_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
