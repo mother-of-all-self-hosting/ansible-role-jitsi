@@ -35,11 +35,17 @@
     - { "old": "jitsi_web_interface_config_generate_room_names_on_welcome_page", "new": "<Deprecated, use jitsi_web_custom_interface_config_extension instead" }
     - { "old": "jitsi_web_interface_config_display_welcome_page_content", "new": "<Deprecated, use jitsi_web_custom_interface_config_extension instead" }
     - { "old": "jitsi_web_interface_config_app_name", "new": "<Deprecated, use jitsi_web_custom_interface_config_extension instead" }
-    - { "old": "jitsi_web_interface_config_native_app_name", "new": "<Deprecated, use jitsi_web_custom_interface_config_extension instead" }
+    - old: jitsi_web_interface_config_native_app_name
+      new: >-
+        <Set config.deeplinking.ios.appName and config.deeplinking.android.appName
+        using jitsi_web_custom_config_extension>
     - { "old": "jitsi_web_interface_config_provider_name", "new": "<Deprecated, use jitsi_web_custom_interface_config_extension instead" }
     - { "old": "jitsi_web_interface_config_show_powered_by", "new": "<Deprecated, use jitsi_web_custom_interface_config_extension instead" }
     - { "old": "jitsi_web_interface_config_disable_transcription_subtitles", "new": "<Deprecated, use jitsi_web_custom_interface_config_extension instead" }
-    - { "old": "jitsi_web_interface_config_show_deep_linking_image", "new": "<Deprecated, use jitsi_web_custom_interface_config_extension instead" }
+    - old: jitsi_web_interface_config_show_deep_linking_image
+      new: >-
+        <Set config.deeplinking.hideLogo using jitsi_web_custom_config_extension.
+        Use true to hide the logo (old value false) or false to show it (old value true)>
     - { "old": "jitsi_web_environment_variables_extension", "new": "jitsi_web_environment_variables_additional_variables" }
     - { "old": "jitsi_jvb_environment_variables_extension", "new": "jitsi_jvb_environment_variables_additional_variables" }
     - { "old": "jitsi_web_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }

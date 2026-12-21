@@ -304,14 +304,13 @@ These configurations:
 
 ### Extending the configuration
 
-There are some additional things you may wish to configure about the service.
+Use the variables in [`defaults/main.yml`](../defaults/main.yml) to customize Jitsi in your `vars.yml` file. For settings without dedicated role variables, use these extensions:
 
-Take a look at:
+- `jitsi_web_custom_config_extension` is the preferred extension for Jitsi Meet web settings. It adds your `config.js` settings through `custom-config.js`.
+- `jitsi_web_custom_interface_config_extension` appends to the deprecated `interface_config.js`. Use it only for legacy options still exposed there and migrate settings to `jitsi_web_custom_config_extension` as replacements become available.
+- `jitsi_jvb_custom_config_extension` adds settings to `custom-sip-communicator.properties` for Jitsi Videobridge (JVB).
 
-- [`defaults/main.yml`](../defaults/main.yml) for some variables that you can customize via your `vars.yml` file. You can override settings (even those that don't have dedicated playbook variables) using these variables:
-  - `jitsi_web_custom_interface_config_extension`: custom configuration to be appended to `interface_config.js`, passed to Jitsi Meet
-  - `jitsi_web_custom_config_extension`: custom configuration to be injected into `custom-config.js`, passed to Jitsi Meet
-  - `jitsi_jvb_custom_config_extension`: custom configuration to be injected into `custom-sip-communicator.properties`, passed to Jitsi Videobridge (JVB)
+To migrate the retired `jitsi_web_interface_config_native_app_name` variable, set both `config.deeplinking.ios.appName` and `config.deeplinking.android.appName` in `jitsi_web_custom_config_extension`. For `jitsi_web_interface_config_show_deep_linking_image`, set `config.deeplinking.hideLogo` to `true` to hide the logo (old value `false`) or `false` to show it (old value `true`).
 
 ### Example configurations
 
