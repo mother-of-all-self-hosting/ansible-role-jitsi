@@ -95,7 +95,7 @@
       {{
         jitsi_prosody_support_files_result.changed | default(false)
         or jitsi_prosody_setup_jitsi_auth_uvs_install_file_result.changed | default(false)
-        or jitsi_prosody_systemd_service_result.changed | default(false)
         or jitsi_prosody_container_image_pull_result_ansible_module.changed | default(false)
         or jitsi_prosody_container_image_pull_result_command.changed | default(false)
+        or jitsi_prosody_systemd_service_result.changed | default(false)
       }}
