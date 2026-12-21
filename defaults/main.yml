@@ -352,9 +352,9 @@ jitsi_web_container_cleanup_command: |
   echo "Failed to remove stale container {{ jitsi_web_identifier }} after {{ jitsi_web_container_cleanup_timeout_seconds }} attempts" >&2;
   exit 1
 
-# Custom configuration to be appended to `interface_config.js`, passed to Jitsi Web.
-#
-# Note: not to be confused with `jitsi_web_custom_config_extension`.
+# Legacy configuration appended to the deprecated `interface_config.js`.
+# Use this only for options still exposed there. Prefer `jitsi_web_custom_config_extension`
+# for settings available in `config.js`.
 #
 # For interface configuration, the flow is like this:
 # - a default `interface_config.js` is generated from within the docker image
@@ -386,7 +386,7 @@ jitsi_web_config_resolution_height_min: ~
 # Custom configuration to be injected into `custom-config.js`, passed to Jitsi Web.
 # This configuration gets appended to the final configuration that Jitsi Web uses.
 #
-# Note: not to be confused with `jitsi_web_custom_interface_config_extension`.
+# Use this extension for settings available in `config.js`.
 #
 # The flow is like this:
 # - some default configuration is automatically generated based on the environment variables passed to the Jitsi Web container
